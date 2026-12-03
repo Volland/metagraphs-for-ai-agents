@@ -16,3 +16,5 @@ written by block b27.
 
 Blocks b09 (Decision to Room) and b16 (`NOT NULL`) record failures the chapter describes in
 prose without listing the code.
+
+`out.txt` was recorded on macOS (arm64). Blocks b23 (vector index) and b24 (full-text search) download the `vector` and `fts` extensions from `extension.ladybugdb.com` on first use. On 3 December 2026 that server returned HTTP 404 for the `linux_amd64` builds of 0.15.0, so those two blocks fail on Linux x86-64 until the extensions are published. Elsewhere, Linux output differs only in the order of labels in one error message and of rows in block b27, which has no `ORDER BY`.

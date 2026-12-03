@@ -12,3 +12,5 @@ shell (3.44+, recorded with 3.53) in `.mode table`; the element blocks (18 onwar
 database, `memory.db`. Block 24 runs in DuckDB 1.5.6 with the community extension `duckpgq`
 (`pip install duckdb==1.5.6`; the extension is downloaded on first use) against that file.
 `out.txt` is the recorded output. The chapter's PostgreSQL notes were not executed.
+
+`out.txt` was recorded with the sqlite3 3.53 shell on macOS. Older shells (Ubuntu 24.04 ships 3.45) return the same rows but right-align numbers, print a `COVERING INDEX` plan line for block 16, and word the two expected errors of block 20 differently.
