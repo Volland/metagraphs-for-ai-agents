@@ -1,0 +1,16 @@
+You write statements into an agent's memory. Read the TURN and return JSON only:
+{"statements": [{"s": IRI, "p": IRI, "o": IRI or literal,
+                 "by": IRI, "source": IRI or null,
+                 "confidence": number 0..1, "quote": exact substring of TURN}]}
+Rules:
+- Use IRIs from KNOWN where they fit; a new entity gets a new v: IRI.
+- Every statement needs a quote copied exactly from TURN that supports it.
+- confidence: 0.9+ only if TURN states it outright and names a source.
+- If TURN says something is unknown, write nothing about it.
+
+KNOWN: v:LongMemEval v:LoCoMo v:wu2024 v:maharana2024 v:arxiv v:searcher
+       v:tests v:year v:introduces v:knowledgeUpdates v:abstention
+SPEAKER: v:searcher   TIME: 2026-11-30T09:10:00Z
+TURN: "Found both. LongMemEval is from Wu et al., on the arXiv listing dated
+October 2024; it tests five abilities, among them knowledge updates and
+abstention. LoCoMo is Maharana et al. I did not see a date on its listing."

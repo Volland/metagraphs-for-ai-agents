@@ -1,0 +1,46 @@
++ transaction schema ch17_meeting
+++ define
+  attribute provenance, value string;
+  attribute occurred-on, owns provenance;
+
+end;
+error: **Error executing command**
+define
+  attribute provenance, value string;
+  attribute occurred-on, owns provenance;
+
+end;
+--> Error
+
+[DEX11] Invalid define - the type 'occurred-on' of kind 'attribute', which cannot have: 'owns provenance'
+Caused: [QEX2] Failed to execute define query.
+Near 3:26
+-----
+    define
+      attribute provenance, value string;
+-->   attribute occurred-on, owns provenance;
+                             ^
+    
+    end;
+-----
+Caused: [TSV10] Aborting transaction due to failed schema query.
+error: Command Error: **Error executing command**
+define
+  attribute provenance, value string;
+  attribute occurred-on, owns provenance;
+
+end;
+--> Error
+
+[DEX11] Invalid define - the type 'occurred-on' of kind 'attribute', which cannot have: 'owns provenance'
+Caused: [QEX2] Failed to execute define query.
+Near 3:26
+-----
+    define
+      attribute provenance, value string;
+-->   attribute occurred-on, owns provenance;
+                             ^
+    
+    end;
+-----
+Caused: [TSV10] Aborting transaction due to failed schema query.

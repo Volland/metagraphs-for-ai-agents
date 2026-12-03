@@ -1,0 +1,8 @@
+match
+  $ag isa agent, has name "atlas-assistant";
+  remembers (owner: $ag, memory: $e), has retrievals $n;
+  $e isa episode, has id $id;
+  mentions (mentioner: $e, mentioned: $c);
+  $c has name $cn;
+select $id, $cn, $n;
+sort $n desc;

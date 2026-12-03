@@ -1,0 +1,4 @@
+INSERT DATA {
+  v:paperZep v:similarTo v:paperMem0
+    {| v:inGraph v:analysisRun1 ; v:basis "both add a memory layer over chat history" |} .
+}

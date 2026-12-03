@@ -1,0 +1,4 @@
+match
+  $c isa caused, links (cause: $a, effect: $b), has confidence $p;
+  $a has id $from; $b has id $to;
+fetch { "cause": $from, "effect": $to, "confidence": $p };

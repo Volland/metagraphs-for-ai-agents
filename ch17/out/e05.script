@@ -1,0 +1,10 @@
+transaction write ch17_meeting
+match
+  $alice isa person, has name "Alice";
+  $bob isa person, has name "Bob";
+insert
+  $m4 isa meeting, has id "m4", links (attendee: $alice, venue: $bob);
+
+end;
+
+commit

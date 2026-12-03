@@ -1,0 +1,7 @@
+match
+  $alice isa person, has name "Alice";
+  $roomA isa room, has name "Room A";
+insert
+  $roomB isa room, has name "Room B";
+  $m3 isa meeting, has id "m3", has occurred-on 2026-03-11,
+    links (attendee: $alice, venue: $roomA, venue: $roomB);

@@ -1,0 +1,5 @@
+match
+  let $c in backwards();
+  $c links (cause: $a, effect: $b);
+  $a has id $from; $b has id $to;
+fetch { "cause": $from, "effect": $to };

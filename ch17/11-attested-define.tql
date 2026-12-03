@@ -1,0 +1,5 @@
+define
+  attribute attested-on, value date;
+  relation attested, relates claim, relates witness, owns attested-on;
+  caused plays attested:claim;
+  person plays attested:witness;

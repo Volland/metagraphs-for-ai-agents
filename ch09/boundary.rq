@@ -1,0 +1,8 @@
+SELECT ?kind (COUNT(*) AS ?n) WHERE {
+  { ?a v:delegatesTo ?b }
+  UNION { ?a v:calls ?tool ~ ?call . ?call v:mcpServer ?b }
+  UNION { ?a v:assessed ?claim . ?claim v:assertedBy ?b }
+  UNION { ?a v:trusts ?assessment . ?assessment sys:subject ?b }
+  BIND(IF(EXISTS { v:researchTeam v:member ?a } && EXISTS { v:researchTeam v:member ?b },
+          "inside", "across") AS ?kind)
+} GROUP BY ?kind ORDER BY ?kind

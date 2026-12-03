@@ -1,0 +1,5 @@
+match
+  $m isa meeting, has id "m1";
+  let $x in downstream($m);
+  $x has id $id;
+fetch { "downstream": $id };

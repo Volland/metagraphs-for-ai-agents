@@ -1,0 +1,8 @@
+transaction schema ch17_kinds
+define
+  entity node;
+  relation edge sub node;
+
+end;
+
+commit

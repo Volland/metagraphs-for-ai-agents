@@ -1,0 +1,6 @@
+match
+  $carol isa person, has name "Carol";
+  $d1 isa decision, has id "d1";
+  $c isa caused, links (cause: $d1);
+insert
+  $t isa attested, links (claim: $c, witness: $carol), has attested-on 2026-03-10;

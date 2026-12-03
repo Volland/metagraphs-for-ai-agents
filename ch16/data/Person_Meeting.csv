@@ -1,0 +1,6 @@
+from,to,role
+Alice,m1,organizer
+Bob,m1,attendee
+Carol,m1,attendee
+Carol,m2,organizer
+Bob,m2,attendee

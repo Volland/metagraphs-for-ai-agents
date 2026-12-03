@@ -1,0 +1,32 @@
++ transaction schema ch17_meeting
+++ define
+  attribute id, value string;
+  attribute name, value string;
+  attribute occurred-on, value date;
+  attribute summary, value string;
+  attribute confidence, value double;
+
+  entity person, owns name @key,
+    plays meeting:organizer, plays meeting:attendee,
+    plays decision:decider, plays incident:responder;
+  entity room, owns name @key, plays meeting:venue;
+  entity project, owns name @key, plays meeting:topic;
+  entity release, owns name @key,
+    plays decision:decided, plays incident:affected;
+
+  relation episode @abstract, owns id @key, owns occurred-on, owns summary,
+    plays caused:cause, plays caused:effect;
+  relation meeting sub episode,
+    relates organizer @card(0..1), relates attendee @card(1..),
+    relates venue @card(1), relates topic @card(0..),
+    plays decision:within;
+  relation incident sub episode,
+    relates affected @card(1..), relates responder @card(0..);
+  relation decision sub episode,
+    relates within, relates decider @card(0..), relates decided;
+  relation caused, relates cause, relates effect, owns confidence;
+
+end;
+Finished schema query.
+++ commit
+Successfully committed transaction.

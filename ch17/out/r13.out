@@ -1,0 +1,38 @@
++ transaction read ch17_meeting
+++ match
+  attested (claim: $c, witness: $w);
+  $c links (cause: $a, effect: $b), has confidence $p;
+  $a has id $from; $b has id $to; $w has name $who;
+fetch { "cause": $from, "effect": $to, "confidence": $p, "witness": $who };
+
+end;
+Finished read query validation and compilation...
+Streaming documents...
+{
+  "witness": "Carol",
+  "cause": "d1",
+  "confidence": 0.6,
+  "effect": "Outage-17"
+}
+Finished. Total answers: 1
+++ match
+  $m isa meeting, has id "m1";
+  let $x in downstream($m);
+  $x has id $id;
+fetch { "downstream": $id };
+
+end;
+Finished read query validation and compilation...
+Streaming documents...
+{
+  "downstream": "m2"
+}
+{
+  "downstream": "Outage-17"
+}
+{
+  "downstream": "d1"
+}
+Finished. Total answers: 3
+++ close
+Transaction closed

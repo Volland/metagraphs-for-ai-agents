@@ -1,0 +1,5 @@
+match
+  $ir isa activity, has name "incident-response";
+  let $s in steps($ir);
+  $s has name $sn;
+fetch { "step": $sn };

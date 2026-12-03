@@ -1,0 +1,7 @@
+match
+  $d isa decision, links (within: $m), has summary $s;
+  $m isa meeting, has occurred-on $when, links (venue: $r);
+  $r has name $room;
+select $s, $when, $room;
+sort $when;
+limit 1;

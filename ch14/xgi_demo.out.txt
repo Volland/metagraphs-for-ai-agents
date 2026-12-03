@@ -1,0 +1,6 @@
+Unnamed Hypergraph with 6 nodes and 3 hyperedges
+edge sizes: {'m1': 5, 'r17': 3, 'm2': 5}
+degrees: {'Alice': 1, 'Bob': 3, 'Carol': 2, 'Room A': 2, 'Atlas': 3, 'Outage-17': 2}
+date: {'m1': '2026-03-02', 'r17': None, 'm2': None}
+dual edges: {'Alice': ['m1'], 'Bob': ['m1', 'm2', 'r17'], 'Carol': ['m1', 'm2'], 'Room A': ['m1', 'm2'], 'Atlas': ['m1', 'm2', 'r17'], 'Outage-17': ['m2', 'r17']}
+s=3 line graph: [('m1', 'm2'), ('r17', 'm2')]

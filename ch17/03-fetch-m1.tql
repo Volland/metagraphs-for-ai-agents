@@ -1,0 +1,10 @@
+match
+  $m isa meeting, has id "m1";
+fetch {
+  "meeting": $m.id,
+  "occurred-on": $m.occurred-on,
+  "organizer": [ match $m links (organizer: $p); $p has name $n;
+                 return { $n }; ],
+  "attendees": [ match $m links (attendee: $p); $p has name $n;
+                 return { $n }; ]
+};

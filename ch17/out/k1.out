@@ -1,0 +1,46 @@
++ transaction schema ch17_kinds
+++ define
+  entity node;
+  relation edge sub node;
+
+end;
+error: **Error executing command**
+define
+  entity node;
+  relation edge sub node;
+
+end;
+--> Error
+
+[DEX29] Declaration failed because the left type 'edge' is of kind 'relation' isn't the same kind as the right type 'node' which has kind 'entity'.
+Caused: [QEX2] Failed to execute define query.
+Near 3:17
+-----
+    define
+      entity node;
+-->   relation edge sub node;
+                    ^
+    
+    end;
+-----
+Caused: [TSV10] Aborting transaction due to failed schema query.
+error: Command Error: **Error executing command**
+define
+  entity node;
+  relation edge sub node;
+
+end;
+--> Error
+
+[DEX29] Declaration failed because the left type 'edge' is of kind 'relation' isn't the same kind as the right type 'node' which has kind 'entity'.
+Caused: [QEX2] Failed to execute define query.
+Near 3:17
+-----
+    define
+      entity node;
+-->   relation edge sub node;
+                    ^
+    
+    end;
+-----
+Caused: [TSV10] Aborting transaction due to failed schema query.

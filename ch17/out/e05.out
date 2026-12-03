@@ -1,0 +1,56 @@
++ transaction write ch17_meeting
+++ match
+  $alice isa person, has name "Alice";
+  $bob isa person, has name "Bob";
+insert
+  $m4 isa meeting, has id "m4", links (attendee: $alice, venue: $bob);
+
+end;
+error: **Error executing command**
+match
+  $alice isa person, has name "Alice";
+  $bob isa person, has name "Bob";
+insert
+  $m4 isa meeting, has id "m4", links (attendee: $alice, venue: $bob);
+
+end;
+--> Error
+
+[INF11] Type-inference was unable to find compatible types for the pair of variables 'bob' & '_anonymous' across a constraint. Types were:
+- bob: [person]
+- _anonymous: [meeting:venue]
+Caused: [QUA1] Type inference error while compiling query annotations.
+Caused: [QEX8] Error analysing query.
+Near 5:58
+-----
+      $bob isa person, has name "Bob";
+    insert
+-->   $m4 isa meeting, has id "m4", links (attendee: $alice, venue: $bob);
+                                                             ^
+    
+    end;
+-----
+error: Command Error: **Error executing command**
+match
+  $alice isa person, has name "Alice";
+  $bob isa person, has name "Bob";
+insert
+  $m4 isa meeting, has id "m4", links (attendee: $alice, venue: $bob);
+
+end;
+--> Error
+
+[INF11] Type-inference was unable to find compatible types for the pair of variables 'bob' & '_anonymous' across a constraint. Types were:
+- bob: [person]
+- _anonymous: [meeting:venue]
+Caused: [QUA1] Type inference error while compiling query annotations.
+Caused: [QEX8] Error analysing query.
+Near 5:58
+-----
+      $bob isa person, has name "Bob";
+    insert
+-->   $m4 isa meeting, has id "m4", links (attendee: $alice, venue: $bob);
+                                                             ^
+    
+    end;
+-----

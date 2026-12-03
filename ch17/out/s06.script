@@ -1,0 +1,10 @@
+transaction schema ch17_meeting
+define
+  entity person, plays gathering:participant @card(0..10);
+  relation gathering @abstract, relates participant @card(0..);
+  relation standup sub gathering, relates speaker as participant @card(1..);
+  person plays standup:speaker;
+
+end;
+
+commit

@@ -1,0 +1,29 @@
++ transaction schema ch17_meeting
+++ define
+  attribute recorded-at, value datetime;
+  attribute retrievals, value integer;
+  attribute position, value integer;
+
+  entity agent, owns name @key, plays remembers:owner;
+  entity concept, owns name @key, plays mentions:mentioned;
+  entity activity, owns name @key,
+    plays step-of:parent, plays step-of:child;
+
+  relation remembers, relates owner, relates memory,
+    owns recorded-at, owns retrievals;
+  relation mentions, relates mentioner, relates mentioned @card(1..);
+  relation step-of, relates parent, relates child, owns position;
+
+  episode plays remembers:memory, plays mentions:mentioner;
+  caused plays remembers:memory;
+
+  fun steps($a: activity) -> { activity }:
+    match
+      { step-of (parent: $a, child: $x); } or
+      { step-of (parent: $a, child: $y); let $x in steps($y); };
+    return { $x };
+
+end;
+Finished schema query.
+++ commit
+Successfully committed transaction.

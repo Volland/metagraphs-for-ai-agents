@@ -1,0 +1,1 @@
+LongMemEval first appeared as an arXiv preprint in 2024 and was published at ICLR in 2025 [#18][#41][#47]. It tests temporal reasoning, knowledge updates, and abstention [#22][#23][#24].

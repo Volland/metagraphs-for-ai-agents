@@ -1,0 +1,11 @@
+{"eid":1,"o":"<urn:tiramemsu:v:LHR>","p":"<urn:tiramemsu:v:route>","s":"<urn:tiramemsu:v:FRA>","txAdded":1}
+{"eid":2,"o":"\"655\"^^<http://www.w3.org/2001/XMLSchema#integer>","p":"<urn:tiramemsu:v:distanceKm>","s":{"eid":1},"txAdded":2}
+{"eid":3,"o":"<urn:tiramemsu:v:atlas>","p":"<urn:tiramemsu:v:source>","s":{"eid":2},"txAdded":3}
+{"eid":4,"o":"\"90\"^^<http://www.w3.org/2001/XMLSchema#integer>","p":"<urn:tiramemsu:v:confidencePct>","s":{"eid":3},"txAdded":4}
+{"eid":5,"o":{"eid":1},"p":"<urn:tiramemsu:v:booked>","s":"<urn:tiramemsu:v:alice>","txAdded":5}
+{"eid":6,"o":"\"12A\"","p":"<urn:tiramemsu:v:seat>","s":{"eid":5},"txAdded":6}
+{"eid":7,"o":"\"120\"^^<http://www.w3.org/2001/XMLSchema#integer>","p":"<urn:tiramemsu:v:fare>","s":{"eid":5},"txAdded":7}
+{"eid":8,"o":"<urn:tiramemsu:v:tripPlan>","p":"<urn:tiramemsu:v:partOf>","s":{"eid":1},"txAdded":8}
+{"eid":9,"o":"<urn:tiramemsu:v:tripPlan>","p":"<urn:tiramemsu:v:partOf>","s":{"eid":5},"txAdded":9}
+{"eid":10,"o":"\"650\"^^<http://www.w3.org/2001/XMLSchema#integer>","p":"<urn:tiramemsu:v:distanceKm>","s":{"eid":1},"txAdded":10}
+{"eid":11,"o":{"eid":2},"p":"<urn:tiramemsu:v:conflictsWith>","s":{"eid":10},"txAdded":11}

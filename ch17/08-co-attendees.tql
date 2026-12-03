@@ -1,0 +1,6 @@
+match
+  $alice isa person, has name "Alice";
+  $m isa meeting, links ($alice, $other);
+  $other isa person, has name $n;
+select $n;
+distinct;

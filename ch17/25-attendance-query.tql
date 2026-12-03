@@ -1,0 +1,6 @@
+match
+  $m1 isa meeting, has id "m1";
+  attendance (attendee: $p, session: $m1), has confidence $c;
+  $c > 0.9;
+  $p has name $n;
+fetch { "attendee": $n, "confidence": $c };

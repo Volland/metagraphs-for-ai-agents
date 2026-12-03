@@ -1,0 +1,32 @@
++ transaction write ch17_meeting
+++ match
+  $m2 isa meeting, has id "m2";
+  $d1 isa decision, has id "d1";
+insert
+  $bad isa caused, links (cause: $m2, effect: $d1), has confidence 0.3;
+
+end;
+Finished write query validation and compilation...
+Finished writes. Streaming rows...
+   ----------
+    $bad | isa caused, iid 0x1f00040000000000000002
+    $d1  | isa decision, iid 0x1f00030000000000000000
+    $m2  | isa meeting, iid 0x1f00010000000000000001
+   ----------
+Finished. Total answers: 1
+++ match
+  let $c in backwards();
+  $c links (cause: $a, effect: $b);
+  $a has id $from; $b has id $to;
+fetch { "cause": $from, "effect": $to };
+
+end;
+Finished read query validation and compilation...
+Streaming documents...
+{
+  "effect": "d1",
+  "cause": "m2"
+}
+Finished. Total answers: 1
+++ close
+Transaction closed without committing changes.

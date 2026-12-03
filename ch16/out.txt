@@ -1,0 +1,201 @@
+===== blocks/b01_schema.cypher
+result
+------------------------------
+Table Person has been created.
+result
+----------------------------
+Table Room has been created.
+result
+-------------------------------
+Table Project has been created.
+result
+-------------------------------
+Table Release has been created.
+result
+-------------------------------
+Table Meeting has been created.
+result
+--------------------------------
+Table Decision has been created.
+result
+--------------------------------
+Table Incident has been created.
+result
+----------------------------------
+Table IncidentTo has been created.
+===== blocks/b02_nodes.cypher
+result
+----------------------------------------------
+3 tuples have been copied to the Person table.
+===== blocks/b03_copy.py
+[[15]]
+===== blocks/b04_members.cypher
+kind    | member        | role
+--------+---------------+----------
+Person  | Alice         | organizer
+Person  | Bob           | attendee
+Person  | Carol         | attendee
+Project | Project Atlas | topic
+Room    | Room A        | venue
+===== blocks/b05_overlap.cypher
+edge | shared | via
+-----+--------+------------------------------------
+m2   | 4      | [Bob, Carol, Project Atlas, Room A]
+d1   | 3      | [Alice, Bob, Carol]
+o17  | 1      | [Bob]
+===== blocks/b06_parity.cypher
+kind     | path_lengths
+---------+-------------
+Decision | [1, 3]
+Incident | [3]
+Meeting  | [1, 3]
+Person   | [2, 4]
+Project  | [2, 4]
+Release  | [2, 4]
+Room     | [2, 4]
+===== blocks/b07_shortest.cypher
+hops | path
+-----+---------------------------
+3    | [Alice, d1, Atlas v2, o17]
+3    | [Alice, d1, Bob, o17]
+3    | [Alice, m1, Bob, o17]
+===== blocks/b08_wrong_layer.cypher
+Binder exception: Query node d violates schema. Expected labels are Room, Person, Project, Release.
+===== blocks/b09_wrong_room.cypher
+Binder exception: Query node d violates schema. Expected labels are Room, Person, Project, Release.
+===== blocks/b10_caused.cypher
+result
+------------------------------
+Table PartOf has been created.
+result
+------------------------------
+Table Caused has been created.
+===== blocks/b11_chain.cypher
+taken_in | chain         | joint_confidence
+---------+---------------+-----------------
+m1       | [d1, o17, m2] | 0.57
+===== blocks/b12_people_in_chain.cypher
+person | involvement
+-------+-----------------------------------------
+Alice  | [d1:decider]
+Bob    | [d1:decider, m2:attendee, o17:responder]
+Carol  | [d1:decider, m2:organizer]
+===== blocks/b13_shared_consecutive.cypher
+cause | effect | conf | by    | shared_members
+------+--------+------+-------+----------------
+d1    | o17    | 0.6  | Carol | [Atlas v2, Bob]
+o17   | m2     | 0.95 | Alice | [Bob]
+===== blocks/b14_alter.cypher
+result
+---------------------------------------
+Meeting->Meeting added to table Caused.
+===== blocks/b15_nullrole.cypher
+member | edge
+-------+-----
+Carol  | o17
+===== blocks/b16_notnull.cypher
+Parser exception: Invalid input < NOT>: expected rule iC_CreateNodeTable (line: 1, offset: 59)
+"CREATE NODE TABLE Probe(id STRING PRIMARY KEY, role STRING NOT NULL)"
+                                                            ^^^
+===== blocks/b17_reify.cypher
+result
+-------------------------------------
+Table Participation has been created.
+result
+------------------------------
+Table ByWhom has been created.
+result
+------------------------------
+Table InEdge has been created.
+person | role      | edge | conf | source
+-------+-----------+------+------+---------
+Carol  | responder | o17  | 0.5  | chat log
+===== blocks/b18_contexts.cypher
+result
+-------------------------------
+Table Context has been created.
+result
+---------------------------------
+Table InContext has been created.
+result
+-----------------------------------
+Table ContextLink has been created.
+===== blocks/b19_context_overlap.cypher
+context_1        | context_2        | shared_edge
+-----------------+------------------+------------
+Outage-17 review | Atlas v2 rollout | o17
+===== blocks/b20_three_layers.cypher
+context          | people
+-----------------+--------------------
+Atlas v2 rollout | [Alice, Bob, Carol]
+Outage-17 review | [Bob, Carol]
+===== blocks/b21_semantic.cypher
+lesson                                              | evidence | episode
+----------------------------------------------------+----------+-----------------
+Releases shipped without a canary precede incidents | d1       | Atlas v2 rollout
+===== blocks/b22_index.cypher
+Parser exception: Invalid input <CREATE INDEX person_name>: expected rule oC_SingleQuery (line: 1, offset: 13)
+"CREATE INDEX person_name ON Person(name)"
+              ^^^^^^^^^^^
+===== blocks/b23_vector.cypher
+result
+----------------------------------
+Extension: vector has been loaded.
+result
+------------------------------------------
+Property embedding added to table Context.
+context  | distance
+---------+---------
+review   | 0.011
+lesson-1 | 0.129
+===== blocks/b24_fts.cypher
+result
+-------------------------------
+Extension: fts has been loaded.
+result
+-----------------------------------
+Index context_fts has been created.
+context  | score
+---------+------
+review   | 0.493
+lesson-1 | 0.335
+===== blocks/b25_tx.cypher
+people
+------
+3
+===== blocks/b26_page.py
+member
+-------------
+Carol
+Project Atlas
+===== blocks/b27_parquet.cypher
+kind    | member   | edge_kind | edge | role
+--------+----------+-----------+------+----------
+Person  | Bob      | Incident  | o17  | responder
+Release | Atlas v2 | Incident  | o17  | affected
+===== blocks/b28_agent.cypher
+result
+-----------------------------
+Table Agent has been created.
+result
+----------------------------
+Table Tool has been created.
+result
+--------------------------------
+Table Resource has been created.
+result
+--------------------------------
+Table ToolCall has been created.
+result
+-------------------------------
+Table CallArg has been created.
+result
+---------------------------------
+Table Triggered has been created.
+call | role   | kind     | arg
+-----+--------+----------+-----------------------
+tc1  | input  | Resource | query:metagraph memory
+tc1  | output | Resource | arxiv:2309.02427
+tc1  | tool   | Tool     | web_search
+tc2  | input  | Resource | arxiv:2309.02427
+tc2  | tool   | Tool     | fetch

@@ -1,0 +1,97 @@
++ transaction read ch17_meeting
+++ match
+  $m isa meeting, has id "m1";
+fetch {
+  "meeting": $m.id,
+  "occurred-on": $m.occurred-on,
+  "organizer": [ match $m links (organizer: $p); $p has name $n;
+                 return { $n }; ],
+  "attendees": [ match $m links (attendee: $p); $p has name $n;
+                 return { $n }; ]
+};
+
+end;
+Finished read query validation and compilation...
+Streaming documents...
+{
+  "attendees": [
+    "Bob",
+    "Carol"
+  ],
+  "organizer": [
+    "Alice"
+  ],
+  "meeting": "m1",
+  "occurred-on": "2026-03-02"
+}
+Finished. Total answers: 1
+++ match
+  $m isa meeting, has id $id, links ($p);
+  $p isa person;
+reduce $n = count($p) groupby $id;
+
+end;
+Finished read query validation and compilation...
+Streaming rows...
+   ---------
+    $id | isa id "m1"
+    $n  | 3
+   ---------
+    $id | isa id "m2"
+    $n  | 2
+   ---------
+Finished. Total answers: 2
+++ match
+  $alice isa person, has name "Alice";
+  $m isa meeting, links ($alice, $other);
+  $other isa person, has name $n;
+select $n;
+distinct;
+
+end;
+Finished read query validation and compilation...
+Streaming rows...
+   --------
+    $n | isa name "Bob"
+   --------
+    $n | isa name "Carol"
+   --------
+Finished. Total answers: 2
+++ match
+  $c isa caused, links (cause: $a, effect: $b), has confidence $p;
+  $a has id $from; $b has id $to;
+fetch { "cause": $from, "effect": $to, "confidence": $p };
+
+end;
+Finished read query validation and compilation...
+Streaming documents...
+{
+  "effect": "Outage-17",
+  "cause": "d1",
+  "confidence": 0.6
+}
+{
+  "confidence": 0.95,
+  "cause": "Outage-17",
+  "effect": "m2"
+}
+Finished. Total answers: 2
+++ match
+  $d isa decision, links (within: $m), has summary $s;
+  $m isa meeting, has occurred-on $when, links (venue: $r);
+  $r has name $room;
+select $s, $when, $room;
+sort $when;
+limit 1;
+
+end;
+Finished read query validation and compilation...
+Streaming rows...
+   -----------
+    $room | isa name "Room A"
+    $s    | isa summary "ship v2"
+    $when | isa occurred-on 2026-03-02
+   -----------
+Finished. Total answers: 1
+++ close
+Transaction closed

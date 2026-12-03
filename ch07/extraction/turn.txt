@@ -1,0 +1,3 @@
+"Found both. LongMemEval is from Wu et al., on the arXiv listing dated
+October 2024; it tests five abilities, among them knowledge updates and
+abstention. LoCoMo is Maharana et al. I did not see a date on its listing."

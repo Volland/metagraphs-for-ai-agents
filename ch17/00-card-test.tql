@@ -1,0 +1,4 @@
+define
+  attribute name, value string;
+  entity person, owns name @key, plays card-test:attendee;
+  relation card-test, relates attendee;

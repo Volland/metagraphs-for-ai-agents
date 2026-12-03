@@ -1,0 +1,11 @@
+[package]
+name = "ch06-fix"
+version = "0.1.0"
+edition = "2021"
+description = "Writes fix.db for Chapter 6, Correcting a Fact Without Losing It (also Appendix B, library quickstart)"
+publish = false
+
+[dependencies]
+tiramemsu = "=0.13.0"
+
+[workspace]

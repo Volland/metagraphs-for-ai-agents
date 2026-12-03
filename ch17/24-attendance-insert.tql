@@ -1,0 +1,9 @@
+match
+  $m1 isa meeting, has id "m1";
+  $bob   isa person, has name "Bob";
+  $carol isa person, has name "Carol";
+insert
+  attendance (attendee: $bob, session: $m1),
+    has confidence 0.95, has provenance "minutes";
+  attendance (attendee: $carol, session: $m1),
+    has confidence 0.7, has provenance "calendar";

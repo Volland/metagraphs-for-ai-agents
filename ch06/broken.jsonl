@@ -1,0 +1,6 @@
+{"eid":1,"s":"<urn:tiramemsu:v:FRA>","p":"<urn:tiramemsu:v:route>","o":"<urn:tiramemsu:v:LHR>","txAdded":1}
+{"eid":2,"s":{"eid":99},"p":"<urn:tiramemsu:v:source>","o":"<urn:tiramemsu:v:rumor>","txAdded":2}
+{"eid":3,"s":{"eid":2},"p":"<urn:tiramemsu:v:confidencePct>","o":"\"10\"^^<http://www.w3.org/2001/XMLSchema#integer>","txAdded":3}
+{"eid":4,"s":{"eid":5},"p":"<urn:tiramemsu:v:supports>","o":"<urn:tiramemsu:v:x>","txAdded":4}
+{"eid":5,"s":{"eid":4},"p":"<urn:tiramemsu:v:supports>","o":"<urn:tiramemsu:v:y>","txAdded":5}
+{"eid":6,"s":{"eid":1},"p":"<urn:tiramemsu:v:distanceKm>","o":"\"655\"^^<http://www.w3.org/2001/XMLSchema#integer>","txAdded":6}

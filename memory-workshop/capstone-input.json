@@ -1,0 +1,13 @@
+{
+  "description": "Hand-authored transcript and candidate-extraction replay; not recorded model output.",
+  "turns": [
+    {"id": "turn1", "text": "Please make report1 as slides."},
+    {"id": "turn2", "text": "Change report1 to markdown."}
+  ],
+  "proposals": [
+    {"turn": "turn1", "subject": "report1", "predicate": "format", "object": "slides", "quote": "report1 as slides"},
+    {"turn": "turn1", "subject": "report1", "predicate": "format", "object": "pdf", "quote": "report1 as slides"},
+    {"turn": "turn2", "subject": "report1", "predicate": "format", "object": "markdown", "quote": "The user wants HTML"},
+    {"turn": "turn2", "subject": "report1", "predicate": "format", "object": "markdown", "quote": "report1 to markdown"}
+  ]
+}

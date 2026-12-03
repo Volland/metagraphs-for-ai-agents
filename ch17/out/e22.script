@@ -1,0 +1,8 @@
+transaction schema ch17_meeting
+define
+  attribute provenance, value string;
+  attribute occurred-on, owns provenance;
+
+end;
+
+commit

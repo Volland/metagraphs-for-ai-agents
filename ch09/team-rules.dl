@@ -1,0 +1,3 @@
+% Boundary rules for every team, checked at each commit once enforced
+constraint one_lead error :- v:lead(T, X), v:lead(T, Y), X != Y.
+constraint member_is_agent error :- v:member(T, A), rdf:type(T, v:Team), not rdf:type(A, v:Agent).

@@ -1,0 +1,6 @@
+SELECT ?agent ((COUNT(?k) + 1) / (COUNT(?a) + 2) AS ?trust) WHERE {
+  ?agent v:offers v:critique .
+  ?p v:promiser ?agent ; v:promisee ?who .
+  ?a v:assesses ?p ; v:assessor ?who .
+  OPTIONAL { ?a v:outcome ?k FILTER(?k = "kept") }
+} GROUP BY ?agent ORDER BY DESC(?trust)

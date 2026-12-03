@@ -1,0 +1,13 @@
++ transaction schema ch17_meeting
+++ define
+  attribute provenance, value string;
+  relation attendance,
+    relates attendee @card(1), relates session @card(1),
+    owns confidence, owns provenance;
+  person plays attendance:attendee;
+  meeting plays attendance:session;
+
+end;
+Finished schema query.
+++ commit
+Successfully committed transaction.

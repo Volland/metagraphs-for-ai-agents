@@ -1,0 +1,18 @@
+transaction read ch17_meeting
+match
+  attested (claim: $c, witness: $w);
+  $c links (cause: $a, effect: $b), has confidence $p;
+  $a has id $from; $b has id $to; $w has name $who;
+fetch { "cause": $from, "effect": $to, "confidence": $p, "witness": $who };
+
+end;
+
+match
+  $m isa meeting, has id "m1";
+  let $x in downstream($m);
+  $x has id $id;
+fetch { "downstream": $id };
+
+end;
+
+close

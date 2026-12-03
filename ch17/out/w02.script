@@ -1,0 +1,27 @@
+transaction write ch17_meeting
+insert
+  $alice isa person, has name "Alice";
+  $bob   isa person, has name "Bob";
+  $carol isa person, has name "Carol";
+  $roomA isa room, has name "Room A";
+  $atlas isa project, has name "Project Atlas";
+  $v2    isa release, has name "Atlas v2";
+
+  $m1 isa meeting, has id "m1", has occurred-on 2026-03-02,
+    links (organizer: $alice, attendee: $bob, attendee: $carol,
+           venue: $roomA, topic: $atlas);
+  $d1 isa decision, has id "d1", has occurred-on 2026-03-02,
+    has summary "ship v2",
+    links (within: $m1, decider: $alice, decider: $bob,
+           decider: $carol, decided: $v2);
+  $o17 isa incident, has id "Outage-17", has occurred-on 2026-03-09,
+    links (affected: $v2, responder: $bob);
+  $m2 isa meeting, has id "m2", has occurred-on 2026-03-10,
+    links (organizer: $carol, attendee: $bob, venue: $roomA, topic: $atlas);
+
+  $c1 isa caused, links (cause: $d1, effect: $o17), has confidence 0.6;
+  $c2 isa caused, links (cause: $o17, effect: $m2), has confidence 0.95;
+
+end;
+
+commit

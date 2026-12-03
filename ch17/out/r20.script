@@ -1,0 +1,31 @@
+transaction read ch17_meeting
+match
+  $ag isa agent, has name "atlas-assistant";
+  remembers (owner: $ag, memory: $e), has retrievals $n;
+  $e isa episode, has id $id;
+  mentions (mentioner: $e, mentioned: $c);
+  $c has name $cn;
+select $id, $cn, $n;
+sort $n desc;
+
+end;
+
+match
+  $ag isa agent, has name "atlas-assistant";
+  remembers (owner: $ag, memory: $e), has retrievals $n;
+  $e isa episode, has id $id;
+  try { mentions (mentioner: $e, mentioned: $c); $c has name $cn; };
+select $id, $cn, $n;
+sort $n desc;
+
+end;
+
+match
+  $ir isa activity, has name "incident-response";
+  let $s in steps($ir);
+  $s has name $sn;
+fetch { "step": $sn };
+
+end;
+
+close

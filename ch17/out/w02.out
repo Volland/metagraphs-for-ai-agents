@@ -1,0 +1,44 @@
++ transaction write ch17_meeting
+++ insert
+  $alice isa person, has name "Alice";
+  $bob   isa person, has name "Bob";
+  $carol isa person, has name "Carol";
+  $roomA isa room, has name "Room A";
+  $atlas isa project, has name "Project Atlas";
+  $v2    isa release, has name "Atlas v2";
+
+  $m1 isa meeting, has id "m1", has occurred-on 2026-03-02,
+    links (organizer: $alice, attendee: $bob, attendee: $carol,
+           venue: $roomA, topic: $atlas);
+  $d1 isa decision, has id "d1", has occurred-on 2026-03-02,
+    has summary "ship v2",
+    links (within: $m1, decider: $alice, decider: $bob,
+           decider: $carol, decided: $v2);
+  $o17 isa incident, has id "Outage-17", has occurred-on 2026-03-09,
+    links (affected: $v2, responder: $bob);
+  $m2 isa meeting, has id "m2", has occurred-on 2026-03-10,
+    links (organizer: $carol, attendee: $bob, venue: $roomA, topic: $atlas);
+
+  $c1 isa caused, links (cause: $d1, effect: $o17), has confidence 0.6;
+  $c2 isa caused, links (cause: $o17, effect: $m2), has confidence 0.95;
+
+end;
+Finished write query validation and compilation...
+Finished writes. Streaming rows...
+   ------------
+    $alice | isa person, iid 0x1e00000000000000000000
+    $atlas | isa project, iid 0x1e00020000000000000000
+    $bob   | isa person, iid 0x1e00000000000000000001
+    $c1    | isa caused, iid 0x1f00040000000000000000
+    $c2    | isa caused, iid 0x1f00040000000000000001
+    $carol | isa person, iid 0x1e00000000000000000002
+    $d1    | isa decision, iid 0x1f00030000000000000000
+    $m1    | isa meeting, iid 0x1f00010000000000000000
+    $m2    | isa meeting, iid 0x1f00010000000000000001
+    $o17   | isa incident, iid 0x1f00020000000000000000
+    $roomA | isa room, iid 0x1e00010000000000000000
+    $v2    | isa release, iid 0x1e00030000000000000000
+   ------------
+Finished. Total answers: 1
+++ commit
+Successfully committed transaction.

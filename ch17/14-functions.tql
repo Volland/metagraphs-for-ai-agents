@@ -1,0 +1,19 @@
+define
+  fun leads_to($e: episode) -> { episode }:
+    match
+      { $c isa caused, links (cause: $e, effect: $x); } or
+      { $x isa decision, links (within: $e); };
+    return { $x };
+
+  fun downstream($e: episode) -> { episode }:
+    match
+      { let $x in leads_to($e); } or
+      { let $y in leads_to($e); let $x in downstream($y); };
+    return { $x };
+
+  fun backwards() -> { caused }:
+    match
+      $c isa caused, links (cause: $a, effect: $b);
+      $a has occurred-on $ta; $b has occurred-on $tb;
+      $tb < $ta;
+    return { $c };

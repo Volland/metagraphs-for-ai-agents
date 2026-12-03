@@ -1,0 +1,14 @@
+INSERT DATA {
+  v:triggered v:sst 1 .   v:ledTo      v:sst 1 .   v:derivedFrom   v:sst -1 .
+  v:read      v:sst 2 .   v:hasSection v:sst 2 .
+  v:inGraph   v:sst -2 .  v:partOf     v:sst -2 .
+  v:states    v:sst 3 .   v:describes  v:sst 3 .   v:modelsTimeAs  v:sst 3 .
+  v:tests     v:sst 3 .   v:similarTo  v:sst 0 .
+  v:searchRun1   v:triggered  v:analysisRun1 .
+  v:analysisRun1 v:triggered  v:critique1 .
+  v:critique1    v:triggered  v:reportV1 .
+  v:analysisRun1 v:read       v:paperZep, v:paperMem0 .
+  v:paperZep     v:describes  v:Graphiti .
+  v:reportV1     v:hasSection v:sectionGaps .
+  v:sectionGaps  v:states     "no multi-session evaluation" .
+}

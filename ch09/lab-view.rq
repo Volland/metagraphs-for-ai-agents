@@ -1,0 +1,6 @@
+# The lab's view: every live statement that is not a member of a holon's own graph
+CONSTRUCT { ?s ?p ?o } WHERE {
+  ?s ?p ?o ~ ?e .
+  FILTER(?p != sys:inGraph)
+  FILTER NOT EXISTS { ?e sys:inGraph ?g }
+}

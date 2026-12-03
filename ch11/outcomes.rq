@@ -1,0 +1,5 @@
+SELECT ?promise ?promiser ?assessor ?outcome ?supersededBy WHERE {
+  ?promise v:promiser ?promiser .
+  OPTIONAL { ?a v:assesses ?promise ; v:assessor ?assessor ; v:outcome ?outcome . }
+  OPTIONAL { ?supersededBy v:supersedes ?promise . }
+} ORDER BY ?promise ?assessor

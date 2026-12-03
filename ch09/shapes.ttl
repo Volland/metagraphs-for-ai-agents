@@ -1,0 +1,27 @@
+PREFIX sh:  <http://www.w3.org/ns/shacl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX v:   <urn:tiramemsu:v:>
+
+v:TeamShape a sh:NodeShape ;
+  sh:targetClass v:Team ;
+  sh:property [ sh:path v:member ; sh:class v:Agent ; sh:minCount 1 ] ;
+  sh:property [ sh:path v:lead ; sh:class v:Agent ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path v:dailyTokenBudget ; sh:datatype xsd:integer ; sh:maxCount 1 ] ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type v:within v:owns v:dependsOn
+                         v:weeklyCapacity v:currentCommitment ) .
+
+# An aggregate over a day: not expressible in SHACL Core; needs SHACL-SPARQL
+v:BudgetShape a sh:NodeShape ;
+  sh:targetClass v:Team ;
+  sh:sparql [
+    sh:message "Tokens used on {?day} exceed the team's daily budget" ;
+    sh:select """
+      PREFIX v: <urn:tiramemsu:v:>
+      SELECT $this ?day WHERE {
+        $this v:dailyTokenBudget ?budget .
+        ?task v:byTeam $this ; v:day ?day ; v:tokens ?n .
+      }
+      GROUP BY $this ?day ?budget
+      HAVING (SUM(?n) > ?budget)""" ] .

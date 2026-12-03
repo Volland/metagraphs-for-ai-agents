@@ -1,0 +1,34 @@
++ transaction write ch17_cardtest
+++ insert
+  $a isa person, has name "Alice";
+  $b isa person, has name "Bob";
+  $t isa card-test, links (attendee: $a, attendee: $b);
+
+end;
+Finished write query validation and compilation...
+Finished writes. Streaming rows...
+   --------
+    $a | isa person, iid 0x1e00000000000000000000
+    $b | isa person, iid 0x1e00000000000000000001
+    $t | isa card-test, iid 0x1f00000000000000000000
+   --------
+Finished. Total answers: 1
+++ commit
+error: **Error executing command**
+commit
+--> Error
+
+[CNT5] Constraint '@card(0..1)' has been violated: found 2 instances.
+Caused: [DVL11] Instance [1F00 0000 0000 0000 0000 00] of relation type 'card-test' has a relates constraint violation for role type 'card-test:attendee'.
+Caused: [COW5] Concept write failed due to a data validation error.
+Caused: [DCT3] Data commit error.
+Caused: [TSV5] Data transaction commit failed.
+error: Command Error: **Error executing command**
+commit
+--> Error
+
+[CNT5] Constraint '@card(0..1)' has been violated: found 2 instances.
+Caused: [DVL11] Instance [1F00 0000 0000 0000 0000 00] of relation type 'card-test' has a relates constraint violation for role type 'card-test:attendee'.
+Caused: [COW5] Concept write failed due to a data validation error.
+Caused: [DCT3] Data commit error.
+Caused: [TSV5] Data transaction commit failed.

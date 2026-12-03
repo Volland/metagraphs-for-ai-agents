@@ -1,0 +1,79 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  stdlib:
+    name: Python standard library (Chapters 3, 14, 19)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 ch03/metapath.py && python3 ch03/fold.py
+      - run: python3 ch14/hg.py | diff - ch14/hg.out.txt
+      - run: python3 memory-workshop/compare_encodings.py
+
+  tiramemsu:
+    name: Tiramemsu 0.13.0 (Chapters 2, 6-11)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin/tm
+            ~/.cargo/bin/tiramemsu-mcp
+          key: tiramemsu-0.13.0-${{ runner.os }}
+      - name: Install the pinned Tiramemsu CLI and MCP server
+        run: |
+          command -v tm || cargo install tiramemsu-cli --version 0.13.0 --locked
+          command -v tiramemsu-mcp || cargo install tiramemsu-mcp --version 0.13.0 --locked
+      - run: tm --version
+      - name: Chapter 2 capstone
+        run: python3 memory-workshop/capstone.py
+      - name: Chapters 6 and 7 fixtures
+        run: python3 memory-workshop/check_tiramemsu.py
+      - name: Chapter 7 statement-level questions and live loop (replay)
+        run: |
+          python3 memory-workshop/statement_questions.py
+          python3 memory-workshop/live_loop.py
+      - name: Part Three memory (Chapters 8-11)
+        run: |
+          pip install pyshacl rdflib
+          sh ch11/load_complete.sh "$RUNNER_TEMP/team11.db"
+          for n in 08 09 10 11; do sh ch$n/queries.sh "$RUNNER_TEMP/team11.db" > /dev/null; done
+
+  backends:
+    name: Python backends (Chapters 4, 14-16, 18-19)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y sqlite3
+      - run: pip install pyoxigraph==0.5.13 real_ladybug==0.15.3 duckdb==1.5.6 xgi pandas pyarrow
+      - run: python3 ch04/listing.py && python3 ch04/rdf12_probe.py
+      - run: python3 ch14/xgi_demo.py
+      - name: Chapter 18
+        working-directory: ch18-19
+        run: for t in t1 t2 t3 t4 t5 t6; do python3 $t.py; done
+      - name: Chapter 19
+        working-directory: ch18-19
+        run: python3 l1.py && python3 l2.py && python3 l3.py
+      - name: Chapter 15 against the recorded output (informational)
+        continue-on-error: true
+        run: python3 ch15/run.py "$RUNNER_TEMP/ch15" | diff - ch15/out.txt
+      - name: Chapter 16 against the recorded output (informational)
+        continue-on-error: true
+        run: python3 ch16/run.py | diff - ch16/out.txt

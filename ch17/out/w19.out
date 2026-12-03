@@ -1,0 +1,54 @@
++ transaction write ch17_meeting
+++ match
+  $m1 isa meeting, has id "m1";
+  $m2 isa meeting, has id "m2";
+  $o17 isa incident, has id "Outage-17";
+  $c1 isa caused, links (effect: $o17), has confidence 0.6;
+insert
+  $ag isa agent, has name "atlas-assistant";
+  $rel isa concept, has name "release";
+  $cn  isa concept, has name "canary";
+  mentions (mentioner: $m1, mentioned: $rel);
+  mentions (mentioner: $m2, mentioned: $rel, mentioned: $cn);
+  remembers (owner: $ag, memory: $m1),
+    has recorded-at 2026-03-02T17:00:00, has retrievals 4;
+  remembers (owner: $ag, memory: $o17),
+    has recorded-at 2026-03-09T08:12:00, has retrievals 9;
+  remembers (owner: $ag, memory: $m2),
+    has recorded-at 2026-03-10T16:30:00, has retrievals 2;
+  remembers (owner: $ag, memory: $c1),
+    has recorded-at 2026-03-10T16:31:00, has retrievals 1;
+
+  $ir isa activity, has name "incident-response";
+  $tr isa activity, has name "triage";
+  $rv isa activity, has name "roll back release";
+  $fz isa activity, has name "freeze deploys";
+  $re isa activity, has name "revert tag";
+  $pm isa activity, has name "post-mortem";
+  step-of (parent: $ir, child: $tr), has position 1;
+  step-of (parent: $ir, child: $rv), has position 2;
+  step-of (parent: $ir, child: $pm), has position 3;
+  step-of (parent: $rv, child: $fz), has position 1;
+  step-of (parent: $rv, child: $re), has position 2;
+
+end;
+Finished write query validation and compilation...
+Finished writes. Streaming rows...
+   ----------
+    $ag  | isa agent, iid 0x1e00040000000000000000
+    $c1  | isa caused, iid 0x1f00040000000000000000
+    $cn  | isa concept, iid 0x1e00050000000000000001
+    $fz  | isa activity, iid 0x1e00060000000000000003
+    $ir  | isa activity, iid 0x1e00060000000000000000
+    $m1  | isa meeting, iid 0x1f00010000000000000000
+    $m2  | isa meeting, iid 0x1f00010000000000000001
+    $o17 | isa incident, iid 0x1f00020000000000000000
+    $pm  | isa activity, iid 0x1e00060000000000000005
+    $re  | isa activity, iid 0x1e00060000000000000004
+    $rel | isa concept, iid 0x1e00050000000000000000
+    $rv  | isa activity, iid 0x1e00060000000000000002
+    $tr  | isa activity, iid 0x1e00060000000000000001
+   ----------
+Finished. Total answers: 1
+++ commit
+Successfully committed transaction.

@@ -1,0 +1,38 @@
++ transaction write ch17_meeting
+++ match
+  $alice isa person, has name "Alice";
+  $roomA isa room, has name "Room A";
+insert
+  $roomB isa room, has name "Room B";
+  $m3 isa meeting, has id "m3", has occurred-on 2026-03-11,
+    links (attendee: $alice, venue: $roomA, venue: $roomB);
+
+end;
+Finished write query validation and compilation...
+Finished writes. Streaming rows...
+   ------------
+    $alice | isa person, iid 0x1e00000000000000000000
+    $m3    | isa meeting, iid 0x1f00010000000000000002
+    $roomA | isa room, iid 0x1e00010000000000000000
+    $roomB | isa room, iid 0x1e00010000000000000001
+   ------------
+Finished. Total answers: 1
+++ commit
+error: **Error executing command**
+commit
+--> Error
+
+[CNT5] Constraint '@card(1..1)' has been violated: found 2 instances.
+Caused: [DVL11] Instance [1F00 0100 0000 0000 0000 02] of relation type 'meeting' has a relates constraint violation for role type 'meeting:venue'.
+Caused: [COW5] Concept write failed due to a data validation error.
+Caused: [DCT3] Data commit error.
+Caused: [TSV5] Data transaction commit failed.
+error: Command Error: **Error executing command**
+commit
+--> Error
+
+[CNT5] Constraint '@card(1..1)' has been violated: found 2 instances.
+Caused: [DVL11] Instance [1F00 0100 0000 0000 0000 02] of relation type 'meeting' has a relates constraint violation for role type 'meeting:venue'.
+Caused: [COW5] Concept write failed due to a data validation error.
+Caused: [DCT3] Data commit error.
+Caused: [TSV5] Data transaction commit failed.

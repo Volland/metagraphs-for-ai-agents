@@ -1,0 +1,4 @@
+insert
+  $a isa person, has name "Alice";
+  $b isa person, has name "Bob";
+  $t isa card-test, links (attendee: $a, attendee: $b);

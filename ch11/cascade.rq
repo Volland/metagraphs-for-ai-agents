@@ -1,0 +1,6 @@
+SELECT ?broken ?dependent ?outcome WHERE {
+  ?a v:assesses ?broken ; v:outcome "broken" .
+  ?dependent v:conditionalOn+ ?broken .
+  ?b v:assesses ?dependent ; v:assessor ?who ; v:outcome ?outcome .
+  ?dependent v:promisee ?who .
+} ORDER BY ?broken ?dependent

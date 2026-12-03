@@ -1,0 +1,4 @@
+match
+  $m isa meeting, has id $id, links ($p);
+  $p isa person;
+reduce $n = count($p) groupby $id;

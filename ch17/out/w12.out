@@ -1,0 +1,20 @@
++ transaction write ch17_meeting
+++ match
+  $carol isa person, has name "Carol";
+  $d1 isa decision, has id "d1";
+  $c isa caused, links (cause: $d1);
+insert
+  $t isa attested, links (claim: $c, witness: $carol), has attested-on 2026-03-10;
+
+end;
+Finished write query validation and compilation...
+Finished writes. Streaming rows...
+   ------------
+    $c     | isa caused, iid 0x1f00040000000000000000
+    $carol | isa person, iid 0x1e00000000000000000002
+    $d1    | isa decision, iid 0x1f00030000000000000000
+    $t     | isa attested, iid 0x1f00070000000000000000
+   ------------
+Finished. Total answers: 1
+++ commit
+Successfully committed transaction.

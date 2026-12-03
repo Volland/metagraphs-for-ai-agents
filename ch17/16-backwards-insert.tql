@@ -1,0 +1,5 @@
+match
+  $m2 isa meeting, has id "m2";
+  $d1 isa decision, has id "d1";
+insert
+  $bad isa caused, links (cause: $m2, effect: $d1), has confidence 0.3;

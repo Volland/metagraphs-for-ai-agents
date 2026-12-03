@@ -1,0 +1,22 @@
++ transaction write ch17_meeting
+++ match
+  $m1 isa meeting, has id "m1";
+  $bob   isa person, has name "Bob";
+  $carol isa person, has name "Carol";
+insert
+  attendance (attendee: $bob, session: $m1),
+    has confidence 0.95, has provenance "minutes";
+  attendance (attendee: $carol, session: $m1),
+    has confidence 0.7, has provenance "calendar";
+
+end;
+Finished write query validation and compilation...
+Finished writes. Streaming rows...
+   ------------
+    $bob   | isa person, iid 0x1e00000000000000000001
+    $carol | isa person, iid 0x1e00000000000000000002
+    $m1    | isa meeting, iid 0x1f00010000000000000000
+   ------------
+Finished. Total answers: 1
+++ commit
+Successfully committed transaction.

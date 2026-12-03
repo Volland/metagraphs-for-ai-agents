@@ -1,0 +1,3 @@
+define
+  entity node;
+  relation edge sub node;

@@ -1,0 +1,5 @@
+SELECT ?promise ?due ?dependsOn ?inputDue WHERE {
+  ?promise v:conditionalOn ?dependsOn ; v:deadline ?due .
+  ?dependsOn v:deadline ?inputDue .
+  FILTER(?due <= ?inputDue)
+}
